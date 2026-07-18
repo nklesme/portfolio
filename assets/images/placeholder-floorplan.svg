@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" font-family="Inter, system-ui, sans-serif">
+  <rect width="800" height="560" fill="#FAFAF7"/>
+  <!-- title block -->
+  <text x="40" y="44" font-size="16" font-weight="600" fill="#1A1A1A" letter-spacing="1">ПЛАН ТИПОВОГО ЭТАЖА</text>
+  <text x="40" y="64" font-size="11" fill="#8A8A8A" letter-spacing="0.5">АР1 ·placeholders.svg</text>
+  <line x1="40" y1="76" x2="180" y2="76" stroke="#2C5F7C" stroke-width="1.5"/>
+
+  <!-- grid -->
+  <g stroke="#E6E2D8" stroke-width="0.5">
+    <path d="M120 110 V510 M180 110 V510 M240 110 V510 M300 110 V510 M360 110 V510 M420 110 V510 M480 110 V510 M540 110 V510 M600 110 V510 M660 110 V510 M720 110 V510"/>
+    <path d="M120 110 H720 M120 170 H720 M120 230 H720 M120 290 H720 M120 350 H720 M120 410 H720 M120 470 H720"/>
+  </g>
+
+  <!-- outer walls -->
+  <rect x="140" y="120" width="560" height="360" fill="none" stroke="#1A1A1A" stroke-width="4"/>
+  <rect x="148" y="128" width="544" height="344" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+
+  <!-- internal walls -->
+  <g stroke="#1A1A1A" stroke-width="2.5" fill="none">
+    <line x1="360" y1="120" x2="360" y2="300"/>
+    <line x1="140" y1="300" x2="700" y2="300"/>
+    <line x1="500" y1="300" x2="500" y2="480"/>
+    <line x1="240" y1="300" x2="240" y2="480"/>
+  </g>
+
+  <!-- windows on facade -->
+  <g stroke="#2C5F7C" stroke-width="1.5" fill="#EAF1F5">
+    <rect x="180" y="116" width="50" height="8"/><rect x="280" y="116" width="60" height="8"/>
+    <rect x="420" y="116" width="60" height="8"/><rect x="540" y="116" width="50" height="8"/>
+    <rect x="180" y="476" width="50" height="8"/><rect x="280" y="476" width="60" height="8"/>
+    <rect x="420" y="476" width="60" height="8"/><rect x="540" y="476" width="50" height="8"/>
+    <rect x="136" y="180" width="8" height="50"/><rect x="696" y="180" width="8" height="60"/>
+    <rect x="136" y="360" width="8" height="50"/><rect x="696" y="360" width="8" height="60"/>
+  </g>
+
+  <!-- doors (arcs) -->
+  <g stroke="#9A9A9A" stroke-width="1" fill="none">
+    <path d="M240 300 A30 30 0 0 1 270 270"/>
+    <path d="M500 300 A30 30 0 0 0 470 270"/>
+    <path d="M360 200 A28 28 0 0 1 388 228"/>
+  </g>
+
+  <!-- room labels -->
+  <g font-size="11" fill="#5A5A5A" text-anchor="middle" letter-spacing="0.5">
+    <text x="250" y="225">КУХНЯ</text>
+    <text x="250" y="240" font-size="9" fill="#9A9A9A">14.2 м²</text>
+    <text x="450" y="225">ГОСТИНАЯ</text>
+    <text x="450" y="240" font-size="9" fill="#9A9A9A">22.6 м²</text>
+    <text x="190" y="395">СПАЛЬНЯ</text>
+    <text x="190" y="410" font-size="9" fill="#9A9A9A">16.0 м²</text>
+    <text x="370" y="395">САНУЗЕЛ</text>
+    <text x="370" y="410" font-size="9" fill="#9A9A9A">5.4 м²</text>
+    <text x="600" y="395">ПРИХ.</text>
+    <text x="600" y="410" font-size="9" fill="#9A9A9A">8.8 м²</text>
+  </g>
+
+  <!-- dimensions -->
+  <g stroke="#7A7A7A" stroke-width="0.6" fill="#7A7A7A" font-size="10">
+    <line x1="140" y1="520" x2="700" y2="520"/>
+    <line x1="140" y1="515" x2="140" y2="525"/><line x1="700" y1="515" x2="700" y2="525"/>
+    <text x="420" y="535" text-anchor="middle">28 000</text>
+  </g>
+</svg>

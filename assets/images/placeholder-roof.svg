@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" font-family="Inter, system-ui, sans-serif">
+  <rect width="800" height="560" fill="#FAFAF7"/>
+
+  <text x="40" y="44" font-size="16" font-weight="600" fill="#1A1A1A" letter-spacing="1">ПЛАН КРОВЛИ · АР3</text>
+  <text x="40" y="64" font-size="11" fill="#8A8A8A" letter-spacing="0.5">Уклоны · водосточные воронки · парапеты</text>
+  <line x1="40" y1="76" x2="200" y2="76" stroke="#2C5F7C" stroke-width="1.5"/>
+
+  <!-- contour -->
+  <rect x="140" y="120" width="520" height="320" fill="#EFEAD8" stroke="#1A1A1A" stroke-width="3"/>
+
+  <!-- internal division (sections of roof) -->
+  <g stroke="#1A1A1A" stroke-width="1.2" fill="none">
+    <line x1="140" y1="280" x2="660" y2="280"/>
+    <line x1="400" y1="120" x2="400" y2="440"/>
+  </g>
+
+  <!-- slope lines (fall directions) -->
+  <g stroke="#2C5F7C" stroke-width="1" fill="#2C5F7C">
+    <!-- arrowheads pointing to drains -->
+    <g fill="none">
+      <line x1="270" y1="200" x2="270" y2="280"/><polygon points="265,270 270,282 275,270"/>
+      <line x1="530" y1="200" x2="530" y2="280"/><polygon points="525,270 530,282 535,270"/>
+      <line x1="270" y1="380" x2="270" y2="280"/><polygon points="265,290 270,278 275,290"/>
+      <line x1="530" y1="380" x2="530" y2="280"/><polygon points="525,290 530,278 535,290"/>
+    </g>
+    <text x="290" y="245" font-size="10" fill="#2C5F7C">i=2%</text>
+    <text x="550" y="245" font-size="10" fill="#2C5F7C">i=2%</text>
+    <text x="290" y="335" font-size="10" fill="#2C5F7C">i=2%</text>
+    <text x="550" y="335" font-size="10" fill="#2C5F7C">i=2%</text>
+  </g>
+
+  <!-- drains (ВК funnels) -->
+  <g>
+    <circle cx="270" cy="280" r="9" fill="#FFFFFF" stroke="#D6478F" stroke-width="2"/>
+    <circle cx="270" cy="280" r="3" fill="#D6478F"/>
+    <circle cx="530" cy="280" r="9" fill="#FFFFFF" stroke="#D6478F" stroke-width="2"/>
+    <circle cx="530" cy="280" r="3" fill="#D6478F"/>
+    <text x="270" y="305" font-size="9" fill="#D6478F" text-anchor="middle">В1</text>
+    <text x="530" y="305" font-size="9" fill="#D6478F" text-anchor="middle">В2</text>
+  </g>
+
+  <!-- parapet hatching -->
+  <g stroke="#7A7A7A" stroke-width="0.5">
+    <defs>
+      <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#9A9A9A" stroke-width="0.7"/>
+      </pattern>
+    </defs>
+    <rect x="136" y="116" width="8" height="328" fill="url(#hatch)"/>
+    <rect x="656" y="116" width="8" height="328" fill="url(#hatch)"/>
+    <rect x="136" y="116" width="528" height="8" fill="url(#hatch)"/>
+    <rect x="136" y="436" width="528" height="8" fill="url(#hatch)"/>
+  </g>
+
+  <!-- staircase/stairway box -->
+  <rect x="380" y="260" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="400" y="255" font-size="9" fill="#5A5A5A" text-anchor="middle">ЛК</text>
+
+  <!-- dimensions -->
+  <g stroke="#7A7A7A" stroke-width="0.6" fill="#7A7A7A" font-size="10">
+    <line x1="140" y1="480" x2="660" y2="480"/>
+    <line x1="140" y1="475" x2="140" y2="485"/><line x1="660" y1="475" x2="660" y2="485"/>
+    <text x="400" y="495" text-anchor="middle">26 000</text>
+  </g>
+</svg>

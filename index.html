@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лия Григорьева · Архитектор</title>
+  <meta name="description" content="Лия Григорьева — архитектор, многоэтажная жилая застройка. Опыт в ПД и РД, раздел АР, BIM в Revit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ============== HEADER / HERO ============== -->
+  <header class="hero" id="top">
+    <div class="hero__inner">
+      <div class="hero__badge">Портфолио · Архитектура</div>
+      <h1 class="hero__name" id="author-name">Имя Фамилия</h1>
+      <p class="hero__title" id="author-title">Архитектор-проектировщик</p>
+      <p class="hero__summary" id="author-summary"></p>
+
+      <div class="hero__contacts" id="hero-contacts"></div>
+
+      <div class="hero__meta" id="hero-meta"></div>
+
+      <div class="hero__hint">
+        <span class="hero__hint-arrow">↓</span>
+        Ниже — интерактивная схема процесса проектирования.
+        Наведи курсор на этап, чтобы увидеть детали.
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== INTERACTIVE PROCESS DIAGRAM ============== -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="section-head">
+      <p class="section-eyebrow">Как я работаю</p>
+      <h2 class="section-title" id="process-title">Процесс проектирования</h2>
+      <p class="section-sub">
+        Семь этапов — от исходных данных до продажных материалов.
+        Наведите курсор (или нажмите на мобильном) на этап, чтобы раскрыть задачи,
+        планы и фасады. Клик по изображению откроет детальный просмотр с зумом.
+      </p>
+    </div>
+
+    <!-- The horizontal diagram is rendered by app.js -->
+    <div class="diagram" id="diagram" role="tablist" aria-label="Этапы проектирования"></div>
+
+    <!-- Stage detail panel (revealed on hover/focus) -->
+    <div class="stage-detail" id="stage-detail" aria-live="polite"></div>
+  </section>
+
+  <!-- ============== WORK EXPERIENCE ============== -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <p class="section-eyebrow">Карьера</p>
+      <h2 class="section-title" id="work-title">Опыт работы</h2>
+      <p class="section-sub" id="work-intro"></p>
+    </div>
+    <div class="work__timeline" id="work-timeline"></div>
+  </section>
+
+  <!-- ============== ABOUT / EXPERIENCE ============== -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="section-head">
+      <p class="section-eyebrow">Опыт</p>
+      <h2 class="section-title" id="about-title">О моей работе</h2>
+    </div>
+    <ul class="about__list" id="about-experience"></ul>
+  </section>
+
+  <!-- ============== SKILLS ============== -->
+  <section class="skills" id="skills" aria-labelledby="skills-title">
+    <div class="section-head">
+      <p class="section-eyebrow">Компетенции</p>
+      <h2 class="section-title" id="skills-title">Навыки и инструменты</h2>
+    </div>
+    <div class="skills__grid" id="skills-grid"></div>
+  </section>
+
+  <!-- ============== EDUCATION ============== -->
+  <section class="education" id="education" aria-labelledby="education-title">
+    <div class="section-head">
+      <p class="section-eyebrow">Образование</p>
+      <h2 class="section-title" id="education-title">Образование и курсы</h2>
+    </div>
+    <div class="education__list" id="education-list"></div>
+  </section>
+
+  <!-- ============== FOOTER / CONTACTS ============== -->
+  <footer class="footer" id="contacts">
+    <div class="footer__inner">
+      <div class="footer__left">
+        <p class="footer__name" id="footer-name">Имя Фамилия</p>
+        <p class="footer__title" id="footer-title">Архитектор-проектировщик</p>
+      </div>
+      <div class="footer__contacts" id="footer-contacts"></div>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> · Сайт-портфолио. Сделано с вниманием к деталям.</p>
+  </footer>
+
+  <!-- ============== LIGHTBOX ============== -->
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="lightbox__close" id="lightbox-close" aria-label="Закрыть (Esc)">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Предыдущее (←)">‹</button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Следующее (→)">›</button>
+
+    <div class="lightbox__stage" id="lightbox-stage">
+      <img class="lightbox__img" id="lightbox-img" alt="" draggable="false" />
+    </div>
+
+    <div class="lightbox__toolbar">
+      <button class="lightbox__btn" id="zoom-out" aria-label="Уменьшить">−</button>
+      <span class="lightbox__zoom-label" id="zoom-label">100%</span>
+      <button class="lightbox__btn" id="zoom-in" aria-label="Увеличить">+</button>
+      <button class="lightbox__btn" id="zoom-reset" aria-label="Сбросить зум">⟲</button>
+    </div>
+
+    <p class="lightbox__caption" id="lightbox-caption"></p>
+  </div>
+
+  <!-- Data + logic -->
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
