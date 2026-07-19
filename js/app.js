@@ -1,9 +1,8 @@
 /* =====================================================================
    ЛОГИКА ПОРТФОЛИО
-   =====================================================================
-   1. Рендер данных из content.js на страницу
-   2. Интерактивная схема этапов (hover/click → детальная панель)
-   3. Лайтбокс с зумом, панорамированием, навигацией
+   1. Рендер данных из content.js
+   2. Схема 3 этапов (hover/click → детальная панель)
+   3. Лайтбокс с зумом/панорамированием
    ===================================================================== */
 
 (function () {
@@ -16,163 +15,115 @@
   }
 
   /* =================================================================
-     1. RENDER STATIC CONTENT
+     UTILITIES
      ================================================================= */
-  function renderAuthor() {
+  function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text || "";
+  }
+  function escapeHTML(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  const escapeAttr = escapeHTML;
+
+  /* =================================================================
+     HERO
+     ================================================================= */
+  function renderHero() {
     const a = DATA.author;
+    setText("hero-eyebrow", a.eyebrow || "Портфолио");
     setText("author-name", a.name);
-    setText("author-title", a.title);
-    setText("author-summary", a.summary);
+    setText("author-subtitle", a.subtitle || "");
     setText("footer-name", a.name);
-    setText("footer-title", a.title);
-
-    const heroContacts = document.getElementById("hero-contacts");
-    const footContacts = document.getElementById("footer-contacts");
-    heroContacts.innerHTML = "";
-    footContacts.innerHTML = "";
-
-    if ((a.contacts || []).length === 0) {
-      // no direct contacts — show location / availability instead
-      heroContacts.style.display = "none";
-      const footerLines = [];
-      if (a.location) footerLines.push({ label: "Локация", value: a.location });
-      if (a.remote) footerLines.push({ label: "Формат", value: a.remote });
-      footerLines.forEach((c) => {
-        const line = document.createElement("div");
-        line.className = "footer__contact";
-        line.innerHTML =
-          `<span class="footer__contact-label">${escapeHTML(c.label)}</span>` +
-          `<span>${escapeHTML(c.value)}</span>`;
-        footContacts.appendChild(line);
-      });
-    } else {
-      heroContacts.style.display = "";
-      (a.contacts || []).forEach((c) => {
-        // hero chips
-        const chip = document.createElement("a");
-        chip.className = "hero__contact";
-        chip.href = c.href || "#";
-        chip.innerHTML =
-          `<span class="hero__contact-label">${escapeHTML(c.label)}</span>` +
-          `<span>${escapeHTML(c.value)}</span>`;
-        heroContacts.appendChild(chip);
-
-        // footer lines
-        const line = document.createElement("a");
-        line.className = "footer__contact";
-        line.href = c.href || "#";
-        line.innerHTML =
-          `<span class="footer__contact-label">${escapeHTML(c.label)}</span>` +
-          `<span>${escapeHTML(c.value)}</span>`;
-        footContacts.appendChild(line);
-      });
-    }
-
-    // hero meta (location / remote / languages)
-    const meta = document.getElementById("hero-meta");
-    if (meta) {
-      meta.innerHTML = "";
-      const items = [];
-      if (a.location) items.push(a.location);
-      if (a.remote) items.push(a.remote);
-      (DATA.about.languages || []).forEach((l) => {
-        items.push(`${l.lang}: ${l.level}`);
-      });
-      items.forEach((t) => {
-        const span = document.createElement("span");
-        span.className = "hero__meta-item";
-        span.textContent = t;
-        meta.appendChild(span);
-      });
-    }
+    setText("footer-title", a.subtitle || "");
 
     const yr = document.getElementById("year");
     if (yr) yr.textContent = new Date().getFullYear();
   }
 
-  function renderAbout() {
-    const ul = document.getElementById("about-experience");
-    if (!ul) return;
-    ul.innerHTML = "";
-    (DATA.about.experience || []).forEach((text) => {
-      const li = document.createElement("li");
-      li.textContent = text;
-      ul.appendChild(li);
-    });
-  }
+  /* =================================================================
+     ОБЪЕКТЫ
+     ================================================================= */
+  function renderObjects() {
+    const intro = document.getElementById("objects-intro");
+    if (intro) intro.textContent = DATA.objects.intro || "";
 
-  function renderSkills() {
-    const grid = document.getElementById("skills-grid");
+    const footnote = document.getElementById("objects-footnote");
+    if (footnote) footnote.textContent = DATA.objects.footnote || "";
+
+    const grid = document.getElementById("objects-grid");
     if (!grid) return;
     grid.innerHTML = "";
-    const skills = DATA.about.skills || {};
-    Object.entries(skills).forEach(([title, tags]) => {
-      const card = document.createElement("div");
-      card.className = "skill-card";
-      const ul = tags
+
+    (DATA.objects.items || []).forEach((obj) => {
+      const el = document.createElement("article");
+      el.className = "object";
+
+      const tasksHTML = (obj.tasks || [])
         .map((t) => `<li>${escapeHTML(t)}</li>`)
         .join("");
-      card.innerHTML =
-        `<h3 class="skill-card__title">${escapeHTML(title)}</h3>` +
-        `<ul class="skill-card__tags">${ul}</ul>`;
-      grid.appendChild(card);
-    });
-  }
 
-  function renderWork() {
-    const intro = document.getElementById("work-intro");
-    if (intro) intro.textContent = DATA.about.intro || "";
-
-    const timeline = document.getElementById("work-timeline");
-    if (!timeline) return;
-    timeline.innerHTML = "";
-
-    (DATA.about.work || []).forEach((job) => {
-      const el = document.createElement("article");
-      el.className = "job";
-      const city =
-        job.city && job.city !== "—"
-          ? `<span class="job__city">· ${escapeHTML(job.city)}</span>`
-          : "";
-      const field = job.field
-        ? `<span class="job__field">${escapeHTML(job.field)}</span>`
-        : "";
-      const highlights = (job.highlights || [])
-        .map((h) => `<li>${escapeHTML(h)}</li>`)
+      // task groups (e.g. Кузьминки: РД + АГР + ОДИ)
+      const groupsHTML = (obj.taskGroups || [])
+        .map((g) => {
+          const subs = (g.subtasks || [])
+            .map((s) => `<li>${escapeHTML(s)}</li>`)
+            .join("");
+          return (
+            `<div class="object__task-group">` +
+              `<div class="object__task-group-title">${escapeHTML(g.title)}</div>` +
+              (subs ? `<ul>${subs}</ul>` : "") +
+            `</div>`
+          );
+        })
         .join("");
-      el.innerHTML =
-        `<p class="job__period">${escapeHTML(job.period)}` +
-          (job.duration ? `<span class="job__duration">· ${escapeHTML(job.duration)}</span>` : "") +
-        `</p>` +
-        `<h3 class="job__position">${escapeHTML(job.position)}</h3>` +
-        `<p class="job__company">${escapeHTML(job.company)}${city}</p>` +
-        field +
-        (highlights ? `<ul class="job__highlights">${highlights}</ul>` : "");
-      timeline.appendChild(el);
-    });
-  }
 
-  function renderEducation() {
-    const list = document.getElementById("education-list");
-    if (!list) return;
-    list.innerHTML = "";
+      const linkHTML = obj.link
+        ? `<a class="object__link" href="${escapeAttr(obj.link.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(obj.link.label)}</a>`
+        : "";
 
-    (DATA.about.education || []).forEach((edu) => {
-      const el = document.createElement("article");
-      el.className = "edu";
       el.innerHTML =
-        `<div class="edu__year">${escapeHTML(edu.year)}</div>` +
-        `<div class="edu__body">` +
-          `<p class="edu__degree">${escapeHTML(edu.degree)}</p>` +
-          `<p class="edu__place">${escapeHTML(edu.place)}</p>` +
-          (edu.specialty ? `<p class="edu__specialty">${escapeHTML(edu.specialty)}</p>` : "") +
+        `<div class="object__photo" data-img="${escapeAttr(obj.image)}" data-caption="${escapeAttr(obj.title + " — " + obj.city)}" tabindex="0" role="button" aria-label="Открыть фото: ${escapeAttr(obj.title)}">` +
+          `<img src="${escapeAttr(obj.image)}" alt="${escapeAttr(obj.title + " — " + obj.city)}" loading="lazy" />` +
+          `<span class="object__photo-zoom">🔍 Увеличить</span>` +
+        `</div>` +
+        `<div class="object__body">` +
+          `<h3 class="object__title">${escapeHTML(obj.title)}</h3>` +
+          (obj.city ? `<p class="object__city">${escapeHTML(obj.city)}</p>` : "") +
+          (obj.developer ? `<p class="object__dev">${escapeHTML(obj.developer)}</p>` : "") +
+          (obj.note ? `<p class="object__note">${escapeHTML(obj.note)}</p>` : "") +
+          (obj.concept ? `<p class="object__concept">${escapeHTML(obj.concept)}</p>` : "") +
+          (tasksHTML ? `<ul class="object__tasks">${tasksHTML}</ul>` : "") +
+          groupsHTML +
+          linkHTML +
         `</div>`;
-      list.appendChild(el);
+      grid.appendChild(el);
+    });
+
+    // bind lightbox on photos
+    grid.querySelectorAll(".object__photo").forEach((photo) => {
+      const open = () => {
+        // gallery of all object photos
+        const gallery = Array.from(grid.querySelectorAll(".object__photo")).map((p) => ({
+          src: p.getAttribute("data-img"),
+          caption: p.getAttribute("data-caption") || "",
+        }));
+        const src = photo.getAttribute("data-img");
+        const idx = gallery.findIndex((g) => g.src === src);
+        openLightbox(gallery, idx >= 0 ? idx : 0);
+      };
+      photo.addEventListener("click", open);
+      photo.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      });
     });
   }
 
   /* =================================================================
-     2. INTERACTIVE DIAGRAM
+     ПРОЦЕСС — 3 этапа
      ================================================================= */
   let activeStageIndex = -1;
 
@@ -181,7 +132,7 @@
     if (!container) return;
     container.innerHTML = "";
 
-    DATA.process.forEach((stage, idx) => {
+    (DATA.process.stages || []).forEach((stage, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "stage-node";
@@ -199,65 +150,48 @@
         `<span class="stage-node__title">${escapeHTML(stage.title)}</span>` +
         `<span class="stage-node__count">${imgCount} изоб. · ${totalCount} задач</span>`;
 
-      btn.addEventListener("mouseenter", () => activateStage(idx, { fromHover: true }));
-      btn.addEventListener("focus", () => activateStage(idx, { fromHover: true }));
-      btn.addEventListener("click", () => activateStage(idx, { fromHover: false }));
+      btn.addEventListener("mouseenter", () => activateStage(idx, true));
+      btn.addEventListener("focus", () => activateStage(idx, true));
+      btn.addEventListener("click", () => activateStage(idx, false));
 
       container.appendChild(btn);
     });
   }
 
-  function activateStage(idx, opts) {
-    const nodes = document.querySelectorAll(".stage-node");
-    if (idx === activeStageIndex && opts && opts.fromHover) {
-      // still ensure visual active class is set
-    }
+  function activateStage(idx, fromHover) {
     activeStageIndex = idx;
-    nodes.forEach((n, i) => {
+    document.querySelectorAll(".stage-node").forEach((n, i) => {
       const on = i === idx;
       n.classList.toggle("is-active", on);
       n.setAttribute("aria-selected", on ? "true" : "false");
     });
     renderStageDetail(idx);
-    // make sure active node is visible in horizontal scroll
-    const node = nodes[idx];
-    if (node && opts && opts.fromHover) {
-      node.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
   }
 
-  function renderStageDetail(idx) {
-    const stage = DATA.process[idx];
-    const panel = document.getElementById("stage-detail");
-    if (!stage || !panel) return;
-
+  // HTML одного этапа (без привязки событий). Используется и для интерактивного
+  // режима, и для печатного «все этапы подряд».
+  function buildStageCardHTML(stage) {
     const tasksHTML = (stage.tasks || [])
-      .map((t, ti) => {
-        const hasImg = !!t.image;
-        const thumb = hasImg
-          ? `<div class="task__thumb">
-               <img src="${escapeAttr(t.image)}" alt="${escapeAttr(t.caption || t.title)}" loading="lazy" />
-               <span class="task__thumb-zoom">🔍 Открыть</span>
-             </div>`
-          : "";
+      .map((t) => {
         const detail = t.detail ? `<p class="task__detail">${escapeHTML(t.detail)}</p>` : "";
-        return (
-          `<div class="task ${hasImg ? "task--image" : ""}" ` +
-          (hasImg
-            ? `data-img="${escapeAttr(t.image)}" data-caption="${escapeAttr(
-                t.caption || t.title
-              )}" data-stage="${escapeAttr(stage.title)}" data-idx="${ti}" tabindex="0" role="button" aria-label="Открыть изображение: ${escapeAttr(t.caption || t.title)}"`
-            : "") +
-          ` style="--stage-color:${escapeAttr(stage.color)}">` +
-          `<h4 class="task__title">${escapeHTML(t.title)}</h4>` +
-          detail +
-          thumb +
-          `</div>`
-        );
+        const thumb = t.image
+          ? `<div class="task__thumb"><img src="${escapeAttr(t.image)}" alt="${escapeAttr(t.caption || t.title)}" loading="lazy" /><span class="task__thumb-zoom">🔍 Открыть</span></div>`
+          : "";
+        const cls = t.image ? "task task--image" : "task";
+        const attrs = t.image
+          ? `data-img="${escapeAttr(t.image)}" data-caption="${escapeAttr(t.caption || t.title)}" tabindex="0" role="button" aria-label="Открыть: ${escapeAttr(t.caption || t.title)}"`
+          : "";
+        return `<div class="${cls}" ${attrs} style="--stage-color:${escapeAttr(stage.color)}">` +
+                 `<h4 class="task__title">${escapeHTML(t.title)}</h4>` + detail + thumb +
+               `</div>`;
       })
       .join("");
 
-    panel.innerHTML =
+    const footnoteHTML = stage.footnote
+      ? `<footer class="stage-card__footnote">${escapeHTML(stage.footnote)}</footer>`
+      : "";
+
+    return (
       `<article class="stage-card" style="--stage-color:${escapeAttr(stage.color)}">` +
         `<header class="stage-card__head">` +
           `<span class="stage-card__step">ЭТАП ${String(stage.order).padStart(2, "0")}</span>` +
@@ -265,33 +199,125 @@
           (stage.description ? `<p class="stage-card__desc">${escapeHTML(stage.description)}</p>` : "") +
         `</header>` +
         `<div class="stage-card__tasks">${tasksHTML}</div>` +
-      `</article>`;
+        footnoteHTML +
+      `</article>`
+    );
+  }
 
-    // bind click on image-tasks → open lightbox
-    panel.querySelectorAll(".task--image").forEach((el) => {
+  function bindStageLightbox(scope) {
+    scope.querySelectorAll(".task--image").forEach((el) => {
       const open = () => {
-        const img = el.getAttribute("data-img");
-        const caption = el.getAttribute("data-caption") || "";
-        // collect all images of this stage for prev/next navigation
-        const gallery = Array.from(panel.querySelectorAll(".task--image")).map((n) => ({
+        const gallery = Array.from(scope.querySelectorAll(".task--image")).map((n) => ({
           src: n.getAttribute("data-img"),
           caption: n.getAttribute("data-caption") || "",
         }));
-        const startIdx = gallery.findIndex((g) => g.src === img);
+        const src = el.getAttribute("data-img");
+        const startIdx = gallery.findIndex((g) => g.src === src);
         openLightbox(gallery, startIdx >= 0 ? startIdx : 0);
       };
       el.addEventListener("click", open);
       el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
       });
     });
   }
 
+  function renderStageDetail(idx) {
+    const stage = DATA.process.stages[idx];
+    const panel = document.getElementById("stage-detail");
+    if (!stage || !panel) return;
+    panel.innerHTML = `<div class="stage-detail__item">${buildStageCardHTML(stage)}</div>`;
+    bindStageLightbox(panel);
+  }
+
+  // Печатный режим: все этапы подряд друг под другом.
+  function renderAllStages() {
+    const panel = document.getElementById("stage-detail");
+    if (!panel) return;
+    panel.innerHTML = (DATA.process.stages || [])
+      .map((stage) => `<div class="stage-detail__item">${buildStageCardHTML(stage)}</div>`)
+      .join("");
+  }
+
   /* =================================================================
-     3. LIGHTBOX  (zoom, pan, prev/next)
+     ОПЫТ РАБОТЫ
+     ================================================================= */
+  function renderWork() {
+    setText("work-intro", DATA.work.intro || "");
+    const timeline = document.getElementById("work-timeline");
+    if (!timeline) return;
+    timeline.innerHTML = "";
+
+    (DATA.work.items || []).forEach((job) => {
+      const el = document.createElement("article");
+      el.className = "job";
+      const city = job.city && job.city !== "—"
+        ? `<span class="job__city">· ${escapeHTML(job.city)}</span>` : "";
+      const field = job.field ? `<span class="job__field">${escapeHTML(job.field)}</span>` : "";
+      const highlights = (job.highlights || [])
+        .map((h) => `<li>${escapeHTML(h)}</li>`).join("");
+      el.innerHTML =
+        `<p class="job__period">${escapeHTML(job.period)}` +
+          (job.duration ? `<span class="job__duration">· ${escapeHTML(job.duration)}</span>` : "") +
+        `</p>` +
+        `<h3 class="job__position">${escapeHTML(job.position)}</h3>` +
+        `<p class="job__company">${escapeHTML(job.company)}${city}</p>` +
+        field +
+        (highlights ? `<ul class="job__highlights">${highlights}</ul>` : "");
+      timeline.appendChild(el);
+    });
+  }
+
+  /* =================================================================
+     НАВЫКИ
+     ================================================================= */
+  function renderSkills() {
+    const list = document.getElementById("skills-list");
+    if (!list) return;
+    list.innerHTML = "";
+
+    // primary first
+    if (DATA.skills.primary) {
+      const el = document.createElement("div");
+      el.className = "skill skill--primary";
+      el.innerHTML =
+        `<span class="skill__name">${escapeHTML(DATA.skills.primary)}</span>` +
+        `<span class="skill__note">${escapeHTML(DATA.skills.primaryNote || "")}</span>`;
+      list.appendChild(el);
+    }
+    (DATA.skills.others || []).forEach((s) => {
+      const el = document.createElement("div");
+      el.className = "skill";
+      el.innerHTML =
+        `<span class="skill__name">${escapeHTML(s.name)}</span>` +
+        `<span class="skill__note">${escapeHTML(s.note || "")}</span>`;
+      list.appendChild(el);
+    });
+  }
+
+  /* =================================================================
+     ОБРАЗОВАНИЕ
+     ================================================================= */
+  function renderEducation() {
+    const list = document.getElementById("education-list");
+    if (!list) return;
+    list.innerHTML = "";
+    (DATA.education || []).forEach((edu) => {
+      const el = document.createElement("article");
+      el.className = "edu";
+      el.innerHTML =
+        `<div class="edu__year">${escapeHTML(edu.year)}</div>` +
+        `<div class="edu__body">` +
+          `<p class="edu__degree">${escapeHTML(edu.degree)}</p>` +
+          `<p class="edu__place">${escapeHTML(edu.place)}</p>` +
+          (edu.specialty ? `<p class="edu__specialty">${escapeHTML(edu.specialty)}</p>` : "") +
+        `</div>`;
+      list.appendChild(el);
+    });
+  }
+
+  /* =================================================================
+     LIGHTBOX
      ================================================================= */
   const lb = {
     el: null, img: null, caption: null, stage: null, zoomLabel: null,
@@ -317,11 +343,9 @@
     lb.el.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     loadLightboxImage();
-    // focus close button for keyboard users
     const closeBtn = document.getElementById("lightbox-close");
     if (closeBtn) closeBtn.focus();
   }
-
   function closeLightbox() {
     if (!lb.el) return;
     lb.el.hidden = true;
@@ -329,11 +353,9 @@
     document.body.style.overflow = "";
     resetTransform();
   }
-
   function loadLightboxImage() {
     const item = lb.gallery[lb.index];
     if (!item) return;
-    // tiny fade
     lb.img.style.opacity = "0";
     const tmp = new Image();
     tmp.onload = () => {
@@ -346,25 +368,19 @@
     tmp.onerror = () => {
       lb.img.src = item.src;
       lb.img.alt = "Изображение не загрузилось";
-      lb.caption.textContent = "Не удалось загрузить изображение: " + item.src;
+      lb.caption.textContent = "Не удалось загрузить: " + item.src;
       lb.img.style.opacity = "1";
     };
     tmp.src = item.src;
   }
-
   function navLightbox(delta) {
     if (!lb.gallery.length) return;
     lb.index = (lb.index + delta + lb.gallery.length) % lb.gallery.length;
     loadLightboxImage();
   }
-
-  /* ---- zoom & pan transforms ---- */
   function applyTransform() {
-    lb.img.style.transform =
-      `translate(${lb.tx}px, ${lb.ty}px) scale(${lb.scale})`;
-    if (lb.zoomLabel) {
-      lb.zoomLabel.textContent = Math.round(lb.scale * 100) + "%";
-    }
+    lb.img.style.transform = `translate(${lb.tx}px, ${lb.ty}px) scale(${lb.scale})`;
+    if (lb.zoomLabel) lb.zoomLabel.textContent = Math.round(lb.scale * 100) + "%";
   }
   function resetTransform() {
     lb.scale = 1; lb.tx = 0; lb.ty = 0;
@@ -372,7 +388,6 @@
   }
   function zoomTo(newScale, originX, originY) {
     const s = Math.max(lb.minScale, Math.min(lb.maxScale, newScale));
-    // when zooming toward a pointer, adjust translation so the point under cursor stays
     if (typeof originX === "number" && typeof originY === "number") {
       const rect = lb.img.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
@@ -386,7 +401,6 @@
     lb.scale = s;
     applyTransform();
   }
-
   function bindLightbox() {
     if (!lb.el) cacheLightboxEls();
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
@@ -396,12 +410,9 @@
     document.getElementById("zoom-out").addEventListener("click", () => zoomTo(lb.scale / 1.25));
     document.getElementById("zoom-reset").addEventListener("click", resetTransform);
 
-    // click on backdrop closes (but not when clicking the image/controls)
     lb.el.addEventListener("click", (e) => {
       if (e.target === lb.el || e.target === lb.stage) closeLightbox();
     });
-
-    // keyboard
     document.addEventListener("keydown", (e) => {
       if (lb.el.hidden) return;
       switch (e.key) {
@@ -413,15 +424,11 @@
         case "0": resetTransform(); break;
       }
     });
-
-    // wheel zoom
     lb.stage.addEventListener("wheel", (e) => {
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
       zoomTo(lb.scale * factor, e.clientX, e.clientY);
     }, { passive: false });
-
-    // drag-to-pan
     lb.stage.addEventListener("mousedown", (e) => {
       if (lb.scale <= 1) return;
       lb.isPanning = true;
@@ -442,11 +449,7 @@
       lb.stage.classList.remove("is-grabbing");
       lb.img.classList.remove("is-panning");
     });
-
-    // touch: pan + pinch zoom
-    let pinchStartDist = 0;
-    let pinchStartScale = 1;
-    let touchStart = null;
+    let pinchStartDist = 0, pinchStartScale = 1, touchStart = null;
     lb.stage.addEventListener("touchstart", (e) => {
       if (e.touches.length === 2) {
         pinchStartDist = touchDist(e.touches);
@@ -468,11 +471,8 @@
         applyTransform();
       }
     }, { passive: false });
-    lb.stage.addEventListener("touchend", () => {
-      touchStart = null;
-    });
+    lb.stage.addEventListener("touchend", () => { touchStart = null; });
   }
-
   function touchDist(touches) {
     const dx = touches[0].clientX - touches[1].clientX;
     const dy = touches[0].clientY - touches[1].clientY;
@@ -480,40 +480,53 @@
   }
 
   /* =================================================================
-     UTILITIES
+     ПЕЧАТЬ / PDF — раскрываем все этапы на время печати
      ================================================================= */
-  function setText(id, text) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text || "";
+  function enterPrintMode() {
+    document.body.classList.add("print-all-stages");
+    renderAllStages();
+    // Lazy-load отключаем: для PDF нужно, чтобы все картинки были загружены,
+    // даже те, что ниже сгиба (headless-браузер их иначе не подгрузит).
+    document.querySelectorAll("img[loading='lazy']").forEach((img) => {
+      img.removeAttribute("loading");
+      // принудительно дёрнём загрузку, если src ещё не грузился
+      if (!img.complete || img.naturalWidth === 0) {
+        const src = img.getAttribute("src");
+        if (src) img.src = src;
+      }
+    });
   }
-  function escapeHTML(s) {
-    if (s == null) return "";
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  function exitPrintMode() {
+    document.body.classList.remove("print-all-stages");
+    if (activeStageIndex >= 0) renderStageDetail(activeStageIndex);
+    else if ((DATA.process.stages || []).length) renderStageDetail(0);
   }
-  function escapeAttr(s) {
-    return escapeHTML(s);
+  function bindPrintEvents() {
+    window.addEventListener("beforeprint", enterPrintMode);
+    window.addEventListener("afterprint", exitPrintMode);
+  }
+  // true, если страница открыта в печатном режиме (?print=1)
+  function isPrintMode() {
+    return new URLSearchParams(window.location.search).has("print");
   }
 
   /* =================================================================
      INIT
      ================================================================= */
   function init() {
-    renderAuthor();
-    renderAbout();
-    renderSkills();
-    renderWork();
-    renderEducation();
+    renderHero();
+    renderObjects();
+    setText("process-intro", DATA.process.intro || "");
     renderDiagram();
+    renderWork();
+    renderSkills();
+    renderEducation();
     bindLightbox();
-    // open the first stage by default so the page isn't empty
-    if (DATA.process.length) {
-      activateStage(0, { fromHover: false });
-    }
+    bindPrintEvents();
+    // Важен порядок: сначала активируем обычный интерактивный этап,
+    // и только потом, при ?print=1, переключаемся в «все этапы».
+    if ((DATA.process.stages || []).length) activateStage(0, false);
+    if (isPrintMode()) enterPrintMode();
   }
 
   if (document.readyState === "loading") {

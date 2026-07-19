@@ -11,74 +11,56 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- ============== HEADER / HERO ============== -->
+  <!-- ============== HEADER / HERO — sticky-полоса + заголовок ============== -->
   <header class="hero" id="top">
-    <div class="hero__inner">
-      <div class="hero__badge">Портфолио · Архитектура</div>
-      <h1 class="hero__name" id="author-name">Имя Фамилия</h1>
-      <p class="hero__title" id="author-title">Архитектор-проектировщик</p>
-      <p class="hero__summary" id="author-summary"></p>
-
-      <div class="hero__contacts" id="hero-contacts"></div>
-
-      <div class="hero__meta" id="hero-meta"></div>
-
-      <div class="hero__hint">
-        <span class="hero__hint-arrow">↓</span>
-        Ниже — интерактивная схема процесса проектирования.
-        Наведи курсор на этап, чтобы увидеть детали.
-      </div>
+    <div class="hero__bar">
+      <span class="hero__bar-name" id="author-name">Григорьева Лия</span>
+      <span class="hero__bar-role" id="author-subtitle">Архитектор 1 категории</span>
+    </div>
+    <div class="hero__main">
+      <h1 class="hero__title">Портфолио <em>архитектора</em></h1>
     </div>
   </header>
 
-  <!-- ============== INTERACTIVE PROCESS DIAGRAM ============== -->
+  <!-- ============== ОБЪЕКТЫ ============== -->
+  <section class="objects" id="objects" aria-labelledby="objects-title">
+    <div class="section-head">
+      <h2 class="section-title" id="objects-title">Объекты</h2>
+      <p class="section-sub" id="objects-intro"></p>
+    </div>
+    <p class="objects__hint">прокрутите ленту вправо, чтобы увидеть все объекты →</p>
+    <div class="objects__grid" id="objects-grid"></div>
+    <p class="objects__footnote" id="objects-footnote"></p>
+  </section>
+
+  <!-- ============== ЭТАПЫ ПРОЕКТИРОВАНИЯ (3 этапа) ============== -->
   <section class="process" id="process" aria-labelledby="process-title">
     <div class="section-head">
-      <p class="section-eyebrow">Как я работаю</p>
-      <h2 class="section-title" id="process-title">Процесс проектирования</h2>
-      <p class="section-sub">
-        Семь этапов — от исходных данных до продажных материалов.
-        Наведите курсор (или нажмите на мобильном) на этап, чтобы раскрыть задачи,
-        планы и фасады. Клик по изображению откроет детальный просмотр с зумом.
-      </p>
+      <h2 class="section-title" id="process-title">Этапы проектирования</h2>
+      <p class="section-sub" id="process-intro"></p>
     </div>
 
-    <!-- The horizontal diagram is rendered by app.js -->
     <div class="diagram" id="diagram" role="tablist" aria-label="Этапы проектирования"></div>
-
-    <!-- Stage detail panel (revealed on hover/focus) -->
     <div class="stage-detail" id="stage-detail" aria-live="polite"></div>
   </section>
 
-  <!-- ============== WORK EXPERIENCE ============== -->
+  <!-- ============== ОПЫТ РАБОТЫ ============== -->
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="section-head">
-      <p class="section-eyebrow">Карьера</p>
       <h2 class="section-title" id="work-title">Опыт работы</h2>
-      <p class="section-sub" id="work-intro"></p>
     </div>
     <div class="work__timeline" id="work-timeline"></div>
   </section>
 
-  <!-- ============== ABOUT / EXPERIENCE ============== -->
-  <section class="about" id="about" aria-labelledby="about-title">
-    <div class="section-head">
-      <p class="section-eyebrow">Опыт</p>
-      <h2 class="section-title" id="about-title">О моей работе</h2>
-    </div>
-    <ul class="about__list" id="about-experience"></ul>
-  </section>
-
-  <!-- ============== SKILLS ============== -->
+  <!-- ============== НАВЫКИ ============== -->
   <section class="skills" id="skills" aria-labelledby="skills-title">
     <div class="section-head">
-      <p class="section-eyebrow">Компетенции</p>
-      <h2 class="section-title" id="skills-title">Навыки и инструменты</h2>
+      <h2 class="section-title" id="skills-title">Навыки и программы</h2>
     </div>
-    <div class="skills__grid" id="skills-grid"></div>
+    <div class="skills__list" id="skills-list"></div>
   </section>
 
-  <!-- ============== EDUCATION ============== -->
+  <!-- ============== ОБРАЗОВАНИЕ ============== -->
   <section class="education" id="education" aria-labelledby="education-title">
     <div class="section-head">
       <p class="section-eyebrow">Образование</p>
@@ -87,16 +69,16 @@
     <div class="education__list" id="education-list"></div>
   </section>
 
-  <!-- ============== FOOTER / CONTACTS ============== -->
+  <!-- ============== FOOTER ============== -->
   <footer class="footer" id="contacts">
     <div class="footer__inner">
       <div class="footer__left">
-        <p class="footer__name" id="footer-name">Имя Фамилия</p>
-        <p class="footer__title" id="footer-title">Архитектор-проектировщик</p>
+        <p class="footer__name" id="footer-name">Григорьева Лия</p>
+        <p class="footer__title" id="footer-title">Архитектор</p>
       </div>
       <div class="footer__contacts" id="footer-contacts"></div>
     </div>
-    <p class="footer__copy">© <span id="year"></span> · Сайт-портфолио. Сделано с вниманием к деталям.</p>
+    <p class="footer__copy">© <span id="year"></span> · Сайт-портфолио.</p>
   </footer>
 
   <!-- ============== LIGHTBOX ============== -->
@@ -119,7 +101,6 @@
     <p class="lightbox__caption" id="lightbox-caption"></p>
   </div>
 
-  <!-- Data + logic -->
   <script src="js/content.js"></script>
   <script src="js/app.js"></script>
 </body>
