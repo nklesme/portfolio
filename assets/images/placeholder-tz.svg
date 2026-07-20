@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" font-family="Inter, system-ui, sans-serif">
+  <rect width="800" height="560" fill="#FAFAF7"/>
+
+  <text x="40" y="44" font-size="16" font-weight="600" fill="#1A1A1A" letter-spacing="1">ТЗ · EIR</text>
+  <text x="40" y="64" font-size="11" fill="#8A8A8A" letter-spacing="0.5">Техническое задание · информационные требования</text>
+  <line x1="40" y1="76" x2="180" y2="76" stroke="#2C5F7C" stroke-width="1.5"/>
+
+  <!-- document -->
+  <g>
+    <rect x="180" y="120" width="440" height="340" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+    <rect x="180" y="120" width="440" height="40" fill="#2C5F7C"/>
+    <text x="200" y="146" font-size="14" fill="#FFFFFF" font-weight="600">ТЕХНИЧЕСКОЕ ЗАДАНИЕ</text>
+
+    <g stroke="#C9C5BA" stroke-width="0.6">
+      <line x1="200" y1="190" x2="600" y2="190"/>
+      <line x1="200" y1="220" x2="600" y2="220"/>
+      <line x1="200" y1="250" x2="600" y2="250"/>
+      <line x1="200" y1="280" x2="600" y2="280"/>
+      <line x1="200" y1="310" x2="600" y2="310"/>
+      <line x1="200" y1="340" x2="600" y2="340"/>
+      <line x1="200" y1="370" x2="600" y2="370"/>
+      <line x1="200" y1="400" x2="600" y2="400"/>
+      <line x1="200" y1="430" x2="600" y2="430"/>
+    </g>
+
+    <g fill="#5A5A5A" font-size="11">
+      <text x="200" y="182">1. Назначение объекта и основные характеристики</text>
+      <text x="200" y="212">2. Состав проектной документации</text>
+      <text x="200" y="242">3. Требования к архитектурным решениям</text>
+      <text x="200" y="272">4. Требования к конструктивным решениям</text>
+      <text x="200" y="302">5. Требования к инженерным системам</text>
+      <text x="200" y="332">6. Информационные требования (EIR)</text>
+      <text x="200" y="362">7. Сроки и этапы выдачи</text>
+      <text x="200" y="392">8. Нормативная база</text>
+      <text x="200" y="422">9. Приложения</text>
+    </g>
+
+    <!-- folded corner -->
+    <polygon points="620,120 620,140 600,120" fill="#FAFAF7" stroke="#1A1A1A" stroke-width="1"/>
+  </g>
+
+  <!-- EIR badge -->
+  <g transform="translate(640,440)">
+    <rect x="-50" y="-26" width="100" height="40" fill="#EAF1F5" stroke="#2C5F7C" stroke-width="1.5" rx="4"/>
+    <text x="0" y="-6" text-anchor="middle" font-size="13" font-weight="700" fill="#2C5F7C">EIR</text>
+    <text x="0" y="8" text-anchor="middle" font-size="8" fill="#2C5F7C">Exchange Inf. Req.</text>
+  </g>
+</svg>

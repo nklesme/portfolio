@@ -340,10 +340,6 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   max-width: 180px;
 }
-.stage-node__count {
-  margin-top: 3px;
-  font-size: 11px; color: var(--ink-4);
-}
 .stage-node:hover .stage-node__title,
 .stage-node.is-active .stage-node__title {
   color: var(--ink);

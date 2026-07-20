@@ -142,13 +142,9 @@
       btn.setAttribute("aria-controls", "stage-detail");
       btn.style.setProperty("--stage-color", stage.color);
 
-      const imgCount = (stage.tasks || []).filter((t) => t.image).length;
-      const totalCount = (stage.tasks || []).length;
-
       btn.innerHTML =
         `<span class="stage-node__dot">${String(stage.order).padStart(2, "0")}</span>` +
-        `<span class="stage-node__title">${escapeHTML(stage.title)}</span>` +
-        `<span class="stage-node__count">${imgCount} изоб. · ${totalCount} задач</span>`;
+        `<span class="stage-node__title">${escapeHTML(stage.title)}</span>`;
 
       btn.addEventListener("mouseenter", () => activateStage(idx, true));
       btn.addEventListener("focus", () => activateStage(idx, true));
